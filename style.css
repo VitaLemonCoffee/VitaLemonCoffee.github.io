@@ -1,13 +1,58 @@
-/* Plain, text-first academic homepage with a little color. */
+/* Plain, text-first academic homepage with a little color.
+   Light and dark themes: by default the page follows the device setting
+   (prefers-color-scheme). The toggle button saves an override as
+   data-theme="light" or "dark" on <html>. */
 
 :root {
+  color-scheme: light;
+  --bg: #ffffff;
   --text: #1f2933;
+  --authors: #3b4754;
   --muted: #5f6b7a;
   --accent: #00356b;      /* Yale blue: name, section headers */
   --link: #286dc0;        /* lighter Yale blue: links, subsection headers */
   --tint: #eef3fa;        /* pale blue: nav bar, badges, hovers */
   --rule: #d9e1ec;
+  --bar: #00356b;         /* strip across the top of the page */
+  --shadow: rgba(0, 53, 107, 0.15);
+  --moon: inline-block;   /* which toggle icon shows */
+  --sun: none;
   --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dark palette. It appears twice: once for "device is dark and no light
+   override", once for "dark chosen with the toggle". Keep the two in sync. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11161d;
+    --text: #dde3ea;
+    --authors: #c2cbd5;
+    --muted: #93a0ae;
+    --accent: #9cc3f5;
+    --link: #6fa8ec;
+    --tint: #1b2532;
+    --rule: #2b3645;
+    --bar: #286dc0;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --moon: none;
+    --sun: inline-block;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11161d;
+  --text: #dde3ea;
+  --authors: #c2cbd5;
+  --muted: #93a0ae;
+  --accent: #9cc3f5;
+  --link: #6fa8ec;
+  --tint: #1b2532;
+  --rule: #2b3645;
+  --bar: #286dc0;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --moon: none;
+  --sun: inline-block;
 }
 
 * { box-sizing: border-box; }
@@ -17,10 +62,10 @@ html { font-size: 17px; scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--text);
-  background: #fff;
+  background: var(--bg);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.6;
-  border-top: 6px solid var(--accent);
+  border-top: 6px solid var(--bar);
 }
 
 main {
@@ -42,7 +87,7 @@ a:hover { text-decoration: underline; }
   width: 170px;
   height: auto;
   border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0, 53, 107, 0.15);
+  box-shadow: 0 2px 10px var(--shadow);
 }
 h1 {
   font-size: 2.4rem;
@@ -65,6 +110,9 @@ h1 {
 
 /* Nav */
 nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   margin: 2.25rem 0 0.5rem;
   padding: 0.55rem 1rem;
   background: var(--tint);
@@ -77,6 +125,26 @@ nav a {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Theme toggle, at the right end of the nav bar */
+#theme-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+#theme-toggle:hover { border-color: var(--rule); background: var(--bg); }
+#theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.icon-moon { display: var(--moon); }
+.icon-sun { display: var(--sun); }
 
 /* Sections: h2 = section (large, serif, Yale blue, underline rule);
    h3 = subsection (small, sans-serif, uppercase, lighter blue). */
@@ -125,7 +193,7 @@ ul.pubs li:hover { border-left-color: var(--link); }
 .pubs .authors,
 .pubs .venue,
 .pubs .plinks { display: block; }
-.pubs .authors { color: #3b4754; }
+.pubs .authors { color: var(--authors); }
 .pubs .authors b { color: var(--accent); }
 .pubs .venue { font-style: italic; color: var(--accent); }
 .plinks { margin-top: 0.25rem; }
