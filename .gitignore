@@ -1,0 +1,7 @@
+# Keep the CV out of the public repo
+cv.pdf
+cv.tex
+*.aux
+*.log
+*.out
+*.synctex.gz
